@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nature's Voice Blog</title>
+  <style>
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      transition: background-color 0.4s, color 0.4s;
+    }
+    a {
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Dark theme default */
+    body {
+      background-color: #0d0d0d;
+      color: #e0f0dc;
+    }
+    header {
+      background-color: #112;
+      color: #a7d7a7;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-links a {
+      margin-left: 20px;
+      font-size: 0.95rem;
+      color: #7fffb3;
+    }
+    .nav-links a:hover {
+      color: #b2ffbd;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 1rem;
+      background: linear-gradient(to bottom, #112 0%, #0d0d0d 100%);
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      color: #9ef1a3;
+    }
+    .hero p {
+      color: #c4d7c4;
+      margin-top: 1rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .posts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      padding: 3rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .post {
+      background-color: #1a2a1a;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .post:hover {
+      transform: scale(1.03);
+    }
+    .post img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .post-content {
+      padding: 1rem;
+    }
+    .post-content h3 {
+      color: #afffcb;
+      margin-bottom: 0.5rem;
+    }
+    .post-content p {
+      font-size: 0.9rem;
+      color: #cce5cc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background-color: #112;
+      color: #889988;
+      font-size: 0.9rem;
+    }
+
+    /* Light theme */
+    body.light {
+      background-color: #f4f7f3;
+      color: #21332e;
+    }
+    body.light header {
+      background-color: #c4dec1;
+      color: #2d4a33;
+    }
+    body.light .nav-links a {
+      color: #336633;
+    }
+    body.light .nav-links a:hover {
+      color: #225522;
+    }
+    body.light .hero {
+      background: linear-gradient(to bottom, #c4dec1 0%, #f4f7f3 100%);
+    }
+    body.light .hero h1 {
+      color: #2d4a33;
+    }
+    body.light .hero p {
+      color: #3b5c3b;
+    }
+    body.light .post {
+      background-color: #d9e6d2;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    body.light .post-content h3 {
+      color: #225522;
+    }
+    body.light .post-content p {
+      color: #445533;
+    }
+    body.light footer {
+      background-color: #c4dec1;
+      color: #2d4a33;
+    }
+
+    /* Theme toggle button */
+    .theme-toggle {
+      cursor: pointer;
+      background-color: transparent;
+      border: 2px solid #7fffb3;
+      padding: 6px 14px;
+      border-radius: 20px;
+      color: #7fffb3;
+      font-weight: bold;
+      transition: background-color 0.3s, color 0.3s;
+      user-select: none;
+    }
+    .theme-toggle:hover {
+      background-color: #7fffb3;
+      color: #0d0d0d;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        margin-top: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>Nature's Voice</h2>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#blog">Blog</a>
+      <button class="theme-toggle" id="themeToggleBtn">Switch to Light</button>
+    </nav>
+  </header>
+
+  <section id="homesection" class="hero">
+    <h1>Welcome to Nature's Voice</h1>
+    <p>Explore the beauty of Earth through words — forests, oceans, wildlife, and the spirit of nature itself.</p>
+  </section>
+
+  <section id="blogSection" class="posts">
+    <div class="post" tabindex="0" role="article" aria-label="Mysteries of the Forest post">
+      <img src="pexels-nejc-kosir-108379-338936.jpg" alt="Forest">
+      <div class="post-content">
+        <h3>Mysteries of the Forest</h3>
+        <p>The forest is a realm of endless mysteries, where nature weaves its secrets through towering trees and whispering leaves. Within its depths, life thrives in delicate balance—hidden creatures roam under the canopy, and ancient trees stand as silent witnesses to centuries past. The forest's mysteries invite us to slow down, listen closely, and discover the unseen rhythms of the natural world. From the symbiotic relationships between fungi and roots to the quiet communication among wildlife, every corner holds a story waiting to be told. Exploring the forest is not just a journey through space, but a step into a timeless world full of wonder and discovery.
+
+ Discover how old-growth forests inspire peace, reflection, and balance.</p>
+      </div>
+    </div>
+    <div class="post" tabindex="0" role="article" aria-label="Oceans & Whispers post">
+      <img src="pexels-bella-white-201200-635279.jpg" alt="Ocean waves">
+      <div class="post-content">
+        <h3>Oceans & Whispers</h3>
+        <p>The ocean is a vast and mysterious world, constantly in motion, filled with whispers carried by the waves. Beneath its shimmering surface lies an intricate web of life — from tiny plankton to majestic whales — each playing a vital role in this underwater symphony. The ocean whispers stories of ancient tides, hidden shipwrecks, and the delicate balance that sustains marine ecosystems. Its rhythmic waves invite reflection, reminding us of the powerful forces shaping our planet. Listening closely to the ocean’s whispers, we can sense the fragile connection between humanity and the sea, urging us to protect and cherish this vital resource for generations to come. Waves tell stories of life beneath the surface. Learn what they whisper to the shore.</p>
+      </div>
+    </div>
+    <div class="post" tabindex="0" role="article" aria-label="Mountain Mindfulness post">
+      <img src="pexels-eberhardgross-1624496.jpg" alt="Snowy mountains">
+      <div class="post-content">
+        <h3>Mountain Mindfulness</h3>
+        <p>Mountains have long been a symbol of strength, solitude, and spiritual reflection. Standing amidst towering peaks, one can feel a profound sense of calm and clarity. The stillness of the mountains invites mindfulness — a chance to be fully present and aware of the moment. As the cool breeze brushes the skin and the vast landscape stretches before the eyes, worries fade, and the mind quiets. Hiking through rugged trails or simply sitting on a quiet ridge offers a unique opportunity to connect deeply with nature and oneself. Mountains remind us that peace is found not in rushing, but in pausing, breathing, and embracing the silence.
+
+ The stillness of mountains can bring clarity and calm in a noisy world.</p>
+      </div>
+    </div>
+    <div class="post" tabindex="0" role="article" aria-label="Whispers of the Wind post">
+  <img src="pexels-micaasato-933877.jpg" alt="Wind through trees">
+  <div class="post-content">
+    <h3>Whispers of the Wind</h3>
+    <p>The wind moves unseen, yet it touches everything.
+It whispers secrets through trees and across fields.
+Leaves tremble at its passing.
+Grasses bend in gentle agreement.
+It sighs through mountain passes.
+It dances across deserts, lifting dust like memory.
+The wind tells stories older than time.
+Each gust speaks in a language of motion.
+Some breezes soothe like lullabies.
+Others howl like wolves in the night.
+The wind shifts with mood and place.
+Children chase it without knowing why.
+Birds ride it like invisible rivers.
+Clouds drift where it leads.
+Kites rise in its joy.
+It touches all and belongs to none.
+So next time the wind brushes past, listen.
+Not just with ears, but with your heart.
+It guides those who follow its rhythm.
+In the whisper of wind, you may just hear yourself.
+Feel the stories carried on the breeze — from distant mountains to the heart of the forest floor.</p>
+  </div>
+</div>
+
+<div class="post" tabindex="0" role="article" aria-label="Sunrise Serenity post">
+  <img src="pexels-martin-alargent-1165956-32290129.jpg" alt="Sunrise over hills">
+  <div class="post-content">
+    <h3>Sunrise Serenity</h3>
+    <p>Sunrise is a daily miracle, quietly unfolding at the edge of the world.
+Sunrise serenity is a peaceful moment when the world awakens in gentle hues of gold and pink. As the first light touches the earth, silence prevails, broken only by soft birdsong or a rustling breeze. The air feels fresh and full of promise, offering clarity to the mind and calm to the heart. This tranquil hour inspires reflection, gratitude, and hope, reminding us of nature’s quiet strength and beauty. Watching the sun rise encourages mindfulness, allowing one to pause, breathe deeply, and embrace the possibilities of a new day with grace, peace, and a renewed sense of purpose.
+Each sunrise brings quiet renewal. Discover how morning light awakens nature and uplifts the soul.</p>
+  </div>
+</div>
+
+<div class="post" tabindex="0" role="article" aria-label="Echoes in the Canyon post">
+  <img src="pexels-znphotography-32229693 copy.jpg" alt="Canyon landscape">
+  <div class="post-content">
+    <h3>Echoes in the Canyon</h3>
+    <p>The canyon speaks in echoes.
+Reveals its truth.
+You begin to hear your own heartbeat.
+Your own breath.
+You begin to hear the earth’s rhythm.
+It pulses through the floor beneath you.
+It hums in the stillness.
+There is power in this silence.
+Not absence — presence.
+A kind of sacred pause.
+Here, the world asks nothing of you.
+It only invites you to be.
+You could scream or sing or whisper.
+All would return to you transformed.
+Echoes are not copies.
+Interpretations of sound through space.
+Your echo in the canyon is never quite the same.
+It becomes something older.
+Something wiser.
+In the stillness of canyons, echoes speak of time, erosion, and earth’s powerful, silent artistry.</p>
+  </div>
+</div>
+
+<div class="post" tabindex="0" role="article" aria-label="The Language of Leaves post">
+  <img src="pexels-skinny-alien-671805-2318555.jpg" alt="Green leaves">
+  <div class="post-content">
+    <h3>The Language of Leaves</h3>
+    <p>The leaves speak in rustles and sighs.
+They do not shout, yet they are always heard.
+They flutter stories on the breeze.
+They tremble with meaning in silence.
+Each leaf holds a season's worth of memory.
+They shelter insects and birds alike.
+They dance without needing applause.
+When the wind calls, they answer together.
+Leaves are nature's letters.
+Each tree pens a different story.
+Maple speaks boldly with broad strokes.
+Willow murmurs in delicate threads.
+Oak declares strength in thick, stubborn pages.
+The language of leaves is unspoken but felt.
+It is the sound of comfort.
+The scent of rain-soaked afternoons.
+The shade on a scorching day.
+They soften the sunlight.
+They hide the sky and reveal it again.
+They let the light play between them.
+They flicker like green fire in golden hours.
+They wave in welcome and farewell.
+Leaves tell a story of seasons, weather, and life. Discover how trees communicate through color and shape.</p>
+  </div>
+</div>
+
+<div class="post" tabindex="0" role="article" aria-label="Rain and Renewal post">
+  <img src="pexels-lily-lili-17626726-32308447.jpg" alt="Rain in forest">
+  <div class="post-content">
+    <h3>Rain and Renewal</h3>
+    <p>The sky darkens not in anger, but in preparation.
+Clouds gather like a quiet promise.
+The air thickens with expectation.
+Then—softly—it begins.
+When the thunder growls, it clears the way.
+When lightning flashes, it reminds us of energy.
+But it is the rain that stays.
+Even after it passes, the scent remains.
+The stillness.The shine.
+Rain makes room for the new.
+For green shoots to rise.For seeds to wake.
+For life to return.
+It is a ritual repeated through time.
+Nature’s whispered prayer.
+Raindrops become mirrors for the soul.
+Each puddle holds a piece of sky.
+What was weary now feels washed.
+What was hidden now begins to grow.
+Rain doesn’t ask us to bloom—only to begin.
+To soften, to feel, to become.
+Its rhythm stays long after silence returns.
+And in that silence—we are whole again.
+Every drop of rain awakens the earth. Learn how rainfall nourishes the land and refreshes the soul.</p>
+  </div>
+</div>
+
+<div class="post" tabindex="0" role="article" aria-label="Wildlife Wonders post">
+  <img src="pexels-maximilian-orlowsky-515733-30327987.jpg" alt="Wild animals in nature">
+  <div class="post-content">
+    <h3>Wildlife Wonders</h3>
+    <p>The wild is full of wonder.
+It breathes with life, hidden beneath leaves, in burrows, and across treetops.
+Every rustle in the grass holds a secret.
+Every paw print tells a story.
+
+A forest in motion is a chorus of leaves.
+They hum a lullaby to the earth.
+They applaud the wind’s presence.
+They shimmer like liquid emeralds in the light.
+Their veins map the rivers of life.
+Each pattern is unique, like 
+
+The wonder of wildlife is a gift.
+But it’s also a reminder.
+That we are a part of the natural world.
+Not separate from it.
+
+Let us listen more.
+Look more closely.
+Protect with care.
+And admire with respect.
+
+For the forests are alive.
+The oceans breathe.
+The skies hold wings in flight.
+And the earth — it pulses with wild wonder.
+
+Peek into the hidden lives of forest creatures and uncover the balance that keeps ecosystems thriving.</p>
+  </div>
+</div>
+
+  </section>
+
+  <footer>
+    &copy; 2025 Nature's Voice. All rights reserved.
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById('themeToggleBtn');
+    const body = document.body;
+
+    function setTheme(theme) {
+       if (theme === 'light') {
+        body.classList.add('light');
+        toggleBtn.textContent = 'Switch to Dark';
+        localStorage.setItem('theme', 'light');
+      } else {
+        body.classList.remove('light');
+        toggleBtn.textContent = 'Switch to Light';
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+
+    // Load theme on page load
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    setTheme(savedTheme);
+
+    // Toggle theme on button click
+    toggleBtn.addEventListener('click', () => {
+      if (body.classList.contains('light')) {
+        setTheme('dark');
+      } else {
+        setTheme('light');
+      }
+    });
+  document.getElementById("homeLink").addEventListener("click", function (e) {
+    e.preventDefault(); // prevent default link behavior
+    alert("You clicked Home!");
+    // You can also scroll, navigate, or load content here
+  });
+
+  document.getElementById("blogLink").addEventListener("click", function (e) {
+    e.preventDefault();
+    alert("You clicked Blog!");
+    // Add your own custom logic here
+  });
+  document.getElementById("homeLink").addEventListener("click", function (e) {
+  e.preventDefault();
+  document.getElementById("homeSection").scrollIntoView({ behavior: "smooth" });
+});
+
+document.getElementById("blogLink").addEventListener("click", function (e) {
+  e.preventDefault();
+  document.getElementById("blogSection").scrollIntoView({ behavior: "smooth" });
+});
+
+  </script>
+</body>
+</html>
